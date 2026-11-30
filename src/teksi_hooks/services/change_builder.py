@@ -33,8 +33,8 @@ class ChangeBuilder:
         if not effects:
             raise ValueError("At least one effect is required.")
 
-        identity  = effects[0].identity
-        
+        identity = effects[0].identity
+
         self._validate_effect_identities(
             identity=identity,
             effects=effects,
