@@ -632,7 +632,7 @@ class ValidationParser:
             ),
             operations=self._operations(
                 data,
-                default=tuple(
+                default=(
                     ChangeOperation.INSERT,
                     ChangeOperation.UPDATE,
                     ChangeOperation.DELETE,
