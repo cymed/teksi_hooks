@@ -33,7 +33,43 @@ class ChangeBuilder:
         if not effects:
             raise ValueError("At least one effect is required.")
 
-        reference = effects[0].identity
+        identity  = effects[0].identity
+        
+        self._validate_effect_identities(
+            identity=identity,
+            effects=effects,
+        )
+
+        requires_exists = any(
+            isinstance(
+                effect,
+                EnforceExistsEffect,
+            )
+            for effect in effects
+        )
+
+        requires_not_exists = any(
+            isinstance(
+                effect,
+                EnforceNotExistsEffect,
+            )
+            for effect in effects
+        )
+
+        update_effects = tuple(
+            effect
+            for effect in effects
+            if isinstance(
+                effect,
+                UpdateAttributeEffect,
+            )
+        )
+
+        self._validate_effect_combination(
+            requires_exists=requires_exists,
+            requires_not_exists=requires_not_exists,
+            update_effects=update_effects,
+        )
 
         old_values: dict[
             str,
@@ -61,7 +97,7 @@ class ChangeBuilder:
         )
 
         return Change(
-            identity=reference,
+            identity=identity,
             operation=operation,
             old_values=old_values,
             new_values=new_values,
