@@ -72,7 +72,6 @@ class ChangeBuilder:
             update_effects=update_effects,
         )
 
-
         old_values: dict[
             str,
             Any,
@@ -96,9 +95,7 @@ class ChangeBuilder:
         )
 
         for effect in update_effects:
-            new_values[
-                effect.attribute_id
-            ] = effect.value
+            new_values[effect.attribute_id] = effect.value
 
         return self._build_exists_change(
             identity=identity,
@@ -191,16 +188,10 @@ class ChangeBuilder:
         """
         identity_key = identity.key()
 
-        for effect in effects[
-            1:
-        ]:
-            if (
-                effect.identity.key()
-                != identity_key
-            ):
+        for effect in effects[1:]:
+            if effect.identity.key() != identity_key:
                 raise ValueError(
-                    "ChangeBuilder received effects for different "
-                    "canonical objects."
+                    "ChangeBuilder received effects for different canonical objects."
                 )
 
     def _validate_effect_combination(
@@ -216,33 +207,22 @@ class ChangeBuilder:
         """
         Reject contradictory desired-state effects.
         """
-        if (
-            requires_exists
-            and requires_not_exists
-        ):
+        if requires_exists and requires_not_exists:
             raise ValueError(
                 "Effects cannot require the same canonical object "
                 "both to exist and not to exist."
             )
 
-        if (
-            requires_not_exists
-            and update_effects
-        ):
+        if requires_not_exists and update_effects:
             raise ValueError(
                 "Attribute updates cannot be combined with an "
                 "EnforceNotExistsEffect for the same object."
             )
 
-        updated_attributes: set[
-            str
-        ] = set()
+        updated_attributes: set[str] = set()
 
         for effect in update_effects:
-            if (
-                effect.attribute_id
-                in updated_attributes
-            ):
+            if effect.attribute_id in updated_attributes:
                 raise ValueError(
                     "Several update effects target canonical "
                     f"attribute {effect.attribute_id!r}."
