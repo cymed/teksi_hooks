@@ -26,7 +26,7 @@ from ..models.validation import (
 ChangeKey = tuple[
     str,
     tuple[
-        tuple[str,Any],
+        tuple[str, Any],
         ...,
     ],
     ChangeOperation,
@@ -129,16 +129,11 @@ class ChangeClassifier:
             ...,
         ],
     ) -> ClassifiedChange:
-        if (
-            change.operation
-            == ChangeOperation.UNCHANGED
-        ):
+        if change.operation == ChangeOperation.UNCHANGED:
             return ClassifiedChange(
                 change=change,
                 metadata=ChangeClassificationMetadata(
-                    classification=(
-                        ChangeClassification.UNCHANGED
-                    ),
+                    classification=(ChangeClassification.UNCHANGED),
                     permitted=True,
                     severity=None,
                     permission_findings=(),
@@ -151,10 +146,8 @@ class ChangeClassifier:
             change=change,
         )
 
-        blocking_validation_findings = (
-            self._blocking_validation_findings(
-                validation_findings,
-            )
+        blocking_validation_findings = self._blocking_validation_findings(
+            validation_findings,
         )
 
         permitted = self._is_permitted(
@@ -177,52 +170,33 @@ class ChangeClassifier:
             return ClassifiedChange(
                 change=change,
                 metadata=ChangeClassificationMetadata(
-                    classification=(
-                        ChangeClassification.UNPERMITTED_CHANGE
-                    ),
+                    classification=(ChangeClassification.UNPERMITTED_CHANGE),
                     permitted=permitted,
                     severity=self._highest_severity(
                         blocking_findings,
                     ),
-                    permission_findings=(
-                        permission_findings
-                    ),
-                    validation_findings=(
-                        blocking_validation_findings
-                    ),
+                    permission_findings=(permission_findings),
+                    validation_findings=(blocking_validation_findings),
                 ),
             )
 
-        classification = (
-            self._classification_for_operation(
-                change.operation,
-            )
+        classification = self._classification_for_operation(
+            change.operation,
         )
 
-        if (
-            classification
-            == ChangeClassification.UNPERMITTED_CHANGE
-        ):
-            permission_finding = (
-                self._unsupported_operation_finding(
-                    change=change,
-                    context=context,
-                )
+        if classification == ChangeClassification.UNPERMITTED_CHANGE:
+            permission_finding = self._unsupported_operation_finding(
+                change=change,
+                context=context,
             )
 
             return ClassifiedChange(
                 change=change,
                 metadata=ChangeClassificationMetadata(
-                    classification=(
-                        ChangeClassification.UNPERMITTED_CHANGE
-                    ),
+                    classification=(ChangeClassification.UNPERMITTED_CHANGE),
                     permitted=False,
-                    severity=(
-                        permission_finding.severity
-                    ),
-                    permission_findings=(
-                        permission_finding,
-                    ),
+                    severity=(permission_finding.severity),
+                    permission_findings=(permission_finding,),
                     validation_findings=(),
                 ),
             )
@@ -237,7 +211,7 @@ class ChangeClassifier:
                 validation_findings=(),
             ),
         )
-    
+
     def _context_for_change(
         self,
         base_context: RightsEvaluationBaseContext,
@@ -372,7 +346,7 @@ class ChangeClassifier:
 
         if operation == ChangeOperation.UNCHANGED:
             return ChangeClassification.UNCHANGED
-        
+
         return ChangeClassification.UNPERMITTED_CHANGE
 
     def _highest_severity(
