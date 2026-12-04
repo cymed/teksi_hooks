@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, time
 from decimal import Decimal
 from math import isfinite
 from typing import Any
@@ -382,10 +382,9 @@ class ConditionsCapability:
             value,
             date,
         ):
-            return datetime(
-                value.year,
-                value.month,
-                value.day,
+            return datetime.combine(
+                value,
+                time.min,
             )
 
         return None
