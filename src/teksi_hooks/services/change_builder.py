@@ -1,8 +1,11 @@
 from __future__ import annotations
 
-from dataclasses import dataclass,field
+from dataclasses import dataclass, field
 from typing import Any
 
+from ..capabilities.conditions import (
+    ConditionsCapability,
+)
 from ..models.canonical_object import (
     CanonicalObject,
     CanonicalObjectIdentity,
@@ -17,9 +20,6 @@ from ..models.validation import (
     Change,
     ChangeOperation,
 )
-from ..capabilities.conditions import (
-    ConditionsCapability,
-)
 
 
 @dataclass(slots=True)
@@ -27,7 +27,8 @@ class ChangeBuilder:
     """
     Builds canonical changes from effects applied to a current object.
     """
-    conditions_capability: ConditionsCapability  = field(
+
+    conditions_capability: ConditionsCapability = field(
         default_factory=ConditionsCapability,
     )
 

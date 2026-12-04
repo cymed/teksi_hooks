@@ -362,7 +362,6 @@ class ConditionsCapability:
 
         return None
 
-
     def _comparable_timestamp(
         self,
         value: Any,
