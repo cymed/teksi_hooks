@@ -140,7 +140,7 @@ class RightsResolver:
                 )
             ),
         )
-    
+
     def _resolve_crud_rules(
         self,
         *,
